@@ -1,0 +1,4 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro"; import { articles } from "@/data/articles";
+---
+<BaseLayout title="Pou guides" description="Short virtual-pet and Playgama browser-game guides."><section><p class="pill">Guides</p><h1>Small ideas for a happier pet break.</h1><div class="game-grid">{articles.map((article) => <a class="game-card" href={`/blog/${article.slug}/`}><div><small>{article.category}</small><h2>{article.title}</h2><p>{article.description}</p></div></a>)}</div></section></BaseLayout>

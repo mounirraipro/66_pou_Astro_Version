@@ -1,0 +1,4 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro"; const { article }=Astro.props;
+---
+<BaseLayout title={article.title} description={article.description}><article class="content"><p class="pill">{article.category}</p><h1>{article.title}</h1><p>{article.description}</p><p>{article.body}</p><a class="button" href="/play/">Play now</a></article></BaseLayout>

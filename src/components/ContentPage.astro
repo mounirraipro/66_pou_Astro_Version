@@ -1,0 +1,4 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro"; import { pageContent, type PageKey } from "@/data/pageContent"; const {pageKey}=Astro.props as {pageKey:PageKey}; const page=pageContent[pageKey] ?? {title:String(pageKey).replace(/-/g," ").replace(/\b\w/g,(c)=>c.toUpperCase()),description:"Information about this browser-game hub.",intro:"This independent site presents Playgama games for browser play.",sections:[{heading:"Browser game information",body:"Use the navigation to play, browse related Playgama games, or contact the site team."}]};
+---
+<BaseLayout title={page.title} description={page.description}><article class="content"><p class="pill">Information</p><h1>{page.title}</h1><p>{page.intro}</p>{page.sections.map(section=><section><h2>{section.heading}</h2><p>{section.body}</p></section>)}</article></BaseLayout>

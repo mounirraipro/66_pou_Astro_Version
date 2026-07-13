@@ -1,0 +1,4 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro"; import { externalGames } from "@/data/externalGames";
+---
+<BaseLayout title="Playgama pet-game library" description="Explore real Playgama virtual-pet, animal-care, and relaxed casual games."><section><p class="pill">Playgama library</p><h1>More pet games to explore.</h1><p>Every card is a real Playgama game with its own browser-play page.</p><div class="game-grid">{externalGames.map((game) => <a class="game-card" href={`/games/${game.slug}/`}><img src={game.thumbnail} alt={`${game.title} Playgama thumbnail`} /><div><small>{game.category}</small><h2>{game.title}</h2><p>{game.description}</p></div></a>)}</div></section></BaseLayout>

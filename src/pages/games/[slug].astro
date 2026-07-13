@@ -1,0 +1,7 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro"; import { externalGames, getGame } from "@/data/externalGames";
+export const getStaticPaths = () => externalGames.map((game) => ({ params: { slug: String(game.slug) } }));
+const game = getGame(String(Astro.params.slug));
+if (!game) throw new Error("Unknown related game route");
+---
+<BaseLayout title={game.title} description={game.description}><section><p class="pill">{game.category}</p><h1>{game.title}</h1><p>{game.description}</p><div class="stage"><div class="game-grid">{externalGames.slice(0,4).map(g=><a class="game-card" href={`/games/${g.slug}/`}><img src={g.thumbnail} alt={`${g.title} thumbnail`} /><div><strong>{g.shortTitle}</strong></div></a>)}</div><iframe src={game.iframeUrl} title={game.title} allow="autoplay; fullscreen *" allowfullscreen></iframe><div class="game-grid">{externalGames.slice(4,8).map(g=><a class="game-card" href={`/games/${g.slug}/`}><img src={g.thumbnail} alt={`${g.title} thumbnail`} /><div><strong>{g.shortTitle}</strong></div></a>)}</div></div></section><section class="content"><h2>Play guide</h2><p>Open the Playgama game, read its goals, and use each move to preserve useful options for the next one.</p><ul>{game.tips.map(t=><li>{t}</li>)}</ul></section></BaseLayout>
